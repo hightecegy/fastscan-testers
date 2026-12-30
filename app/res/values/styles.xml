@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Scanak" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#14100C</item>
+        <item name="android:colorAccent">#E8A33D</item>
+        <item name="android:statusBarColor">#14100C</item>
+        <item name="android:navigationBarColor">#14100C</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="Theme.Scanak.Splash" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#F7F5F0</item>
+        <item name="android:colorAccent">#C98A2E</item>
+        <item name="android:statusBarColor">#F7F5F0</item>
+        <item name="android:navigationBarColor">#F7F5F0</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

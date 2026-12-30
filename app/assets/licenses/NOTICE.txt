@@ -1,0 +1,28 @@
+Scanak — إشعارات المكتبات الخارجية
+====================================
+
+هذا التطبيق يحتوي على مكوّنات مفتوحة المصدر مرخّصة بترخيص Apache License 2.0:
+
+1) tess-two 9.1.0
+   https://github.com/rmtheis/tess-two
+   Copyright (c) 2011-2019 Robert Theis
+   رخصة: Apache License, Version 2.0
+
+2) Tesseract OCR (libtess) و Leptonica (liblept) — مضمّنة داخل tess-two
+   https://github.com/tesseract-ocr/tesseract
+   https://github.com/DanBloomberg/leptonica
+   رخصة: Apache License, Version 2.0
+
+3) ملفات اللغة (tessdata_fast): ara.traineddata و eng.traineddata
+   https://github.com/tesseract-ocr/tessdata_fast
+   رخصة: Apache License, Version 2.0
+
+4) خط Cairo
+   https://github.com/google/fonts/tree/main/ofl/cairo
+   رخصة: SIL Open Font License 1.1
+
+نص ترخيص Apache 2.0 الكامل في الملف Apache-2.0.txt المجاور.
+
+ملاحظة: كل كود التطبيق نفسه (الكاميرا، الكشف، القص، الفلاتر، PDF، DOCX، الواجهة)
+مكتوب داخل المشروع، ولا يحتوي على كود منسوخ من تطبيقات أخرى مثل Adobe Scan أو
+vFlat أو OSS-DocumentScanner.

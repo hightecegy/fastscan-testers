@@ -1,0 +1,38 @@
+Scanak includes code ported from iceScan
+========================================
+
+Source: https://github.com/ice-wocker/iceScan
+License: MIT License
+
+Copyright (c) 2026 ice-wocker
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Files ported into com.mahmoud.scanak:
+- Enhance.java      (illumination normalization + Bradley threshold) — wired into
+                    the «بدون ظل» and «أبيض وأسود» filters.
+- Homography.java   (4-point homography solve)
+- Perspective.java  (bilinear inverse warp, no holes) — used by Img.warpPerspective.
+- Quad.java         (normalized <-> pixel corner conversion)
+- Resize.java       (area-average downscale)
+- AutoCrop.java     (Otsu + largest component + extreme points) — fallback crop
+                    when live edge detection fails.
+
+Changes from upstream: package name, Arabic comments on the ported entry points,
+and wiring into Scanak's filter/crop pipeline. No OpenCV, no new dependencies.

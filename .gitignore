@@ -1,0 +1,3 @@
+app/out/
+*.keystore
+app/signing.properties

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mahmoud.fastscanner">
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>
+    <queries>
+        <package android:name="com.google.android.apps.docs"/>
+        <intent><action android:name="android.intent.action.OPEN_DOCUMENT"/><data android:mimeType="application/pdf"/></intent>
+        <intent><action android:name="android.intent.action.OPEN_DOCUMENT"/><data android:mimeType="image/*"/></intent>
+    </queries>
+    <application android:name=".ScanakApp" android:label="Mobi FastScan" android:largeHeap="true" android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="false"
+        android:theme="@style/Theme.Scanak" android:allowBackup="true"
+        android:requestLegacyExternalStorage="true">
+        <meta-data android:name="com.google.android.gms.version" android:value="12451000"/>
+        <activity android:name=".SplashActivity" android:exported="true"
+            android:theme="@style/Theme.Scanak.Splash"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <activity android:name=".ScannerActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <activity android:name=".EditorActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <service android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+            android:directBootAware="true" android:exported="false">
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <service android:name=".SmcRunService" android:exported="false" android:foregroundServiceType="dataSync"/>
+        <service android:name=".PrepService" android:exported="false" android:foregroundServiceType="dataSync"/>
+        <receiver android:name=".PrepCancelReceiver" android:exported="false"/>
+        <activity android:name=".SmcBatchActivity" android:exported="false"/>
+        <activity android:name=".NumScanActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name=".DecFolderActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".PagesActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".SmcActivity" android:exported="false" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity android:name="com.google.mlkit.vision.documentscanner.internal.GmsDocumentScanningDelegateActivity"
+            android:exported="false" android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
+        <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            android:exported="false"/>
+        <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            android:exported="false"/>
+        <activity android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:exported="false"/>
+        <provider android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+            android:authorities="com.mahmoud.fastscanner.mlkitinitprovider"
+            android:exported="false" android:initOrder="99"/>
+        <provider android:name=".ScanakProvider" android:authorities="com.mahmoud.fastscanner.files"
+            android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+</manifest>
