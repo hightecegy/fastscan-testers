@@ -91,8 +91,13 @@ def permissions(commands, reads, writes):
     return rules
 
 
-def config(system, rules, provider=None, key_file=None):
-    """OpenCode's config: one agent, and the provider key read from a file when there is one."""
+def config(system, rules, provider=None, key_file=None, model_name=None):
+    """OpenCode's config: one agent, and the provider key read from a file when there is one.
+
+    A provider with a low output-token ceiling (Groq's free tier, for one) refuses a
+    request whose max_tokens is above its limit, so the model's output limit is set
+    here, from OPENCODE_MAX_OUTPUT, when the provider is given a model name.
+    """
     cfg = {
         "$schema": "https://opencode.ai/config.json",
         "update": "disable",
@@ -101,7 +106,12 @@ def config(system, rules, provider=None, key_file=None):
                            "permissions": rules}},
     }
     if key_file:
-        cfg["providers"] = {provider: {"settings": {"apiKey": "{file:" + str(key_file) + "}"}}}
+        entry = {"settings": {"apiKey": "{file:" + str(key_file) + "}"}}
+        if model_name:
+            out = int(os.environ.get("OPENCODE_MAX_OUTPUT", "900"))
+            ctx = int(os.environ.get("OPENCODE_CONTEXT", "131072"))
+            entry["models"] = {model_name: {"limit": {"context": ctx, "output": out}}}
+        cfg["providers"] = {provider: entry}
     return cfg
 
 
@@ -196,7 +206,7 @@ def run(args, out=sys.stdout):
             key_file.write_text(key, encoding="utf-8")
         rules = permissions(commands, reads, writes)
         cfg_file = home / "opencode.json"
-        cfg_file.write_text(json.dumps(config((system + "\n\n" + note).strip(), rules, provider, key_file), indent=1),
+        cfg_file.write_text(json.dumps(config((system + "\n\n" + note).strip(), rules, provider, key_file, name), indent=1),
                             encoding="utf-8")
         # OpenCode passes its environment to the commands: what it never gets, they cannot get either
         env = {k: v for k, v in os.environ.items()
